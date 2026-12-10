@@ -1,1 +1,247 @@
 
+
+let grammarData = {
+  "origin":["In #setting#, a #character# discovers #discovery#. Soon, #problem# threatens the land. With the power of #ability#, they must #solution# to save the world."],
+  "setting":["the Shattered Isles of Valyria, a mystical archipelago of floating islands","the Wysteria Kingdom, a lush realm of rolling hills and sparkling lakes","the Cursed Spires of Zorvath, a land of twisted rock formations","the Azure Wastes, a vast desert hiding secrets of the ancient world","the Dreaming Forests of Elyria, an enchanted realm of whispering trees and waterfalls"],
+  "character":["shadow weaver","baker","river runner","star gazer","wind dancer"],
+  "discovery":["the Lost City of Eldarath, an ancient abandoned city","the Celestial Atlas, a mysterious glowing map","the Oracle's Prophecy, a message foretelling a great disaster","the Wysterian Chronicle, a book of ancient secrets","the Cursed Spire's Secret, a hidden chamber containing a powerful artifact"],
+  "problem":["the return of the Shadow King","the spread of a mysterious plague","the awakening of an ancient entity","the corruption of the forests by dark magic","the collapse of the Cursed Spires"],
+  "ability":["shadow walking","elemental control","communicating with nature","seeing hidden magic","healing magic"],
+  "solution":["seek guidance from an oracle","find a lost artifact","restore harmony to the forests","decipher the ancient Wysterian Chronicle","purify the Shadow King's dark magic"]
+};
+
+let locations = [
+  "Shattered Isles of Valyria",
+  "Wysteria Kingdom",
+  "Cursed Spires of Zorvath",
+  "Azure Wastes",
+  "Dreaming Forests of Elyria"
+];
+
+let currentLocationIndex = 0;
+let storyText = "";
+
+function setup() {
+  createCanvas(850, 600);
+  textFont("Georgia");
+  newAdventure();
+}
+
+function draw() {
+  drawBackground();
+
+  fill(255);
+  textAlign(CENTER);
+  textSize(30);
+  text("THE FANTASY WORLD GENERATOR", 425, 45);
+
+  fill(20, 20, 35, 220);
+  rect(65, 385, 720, 155, 15);
+
+  fill(255);
+  textSize(21);
+  text(locations[currentLocationIndex], 425, 420);
+
+  textSize(15);
+  text(storyText, 95, 445, 660, 75);
+
+  fill(20, 35, 75);
+  rect(315, 555, 220, 35, 10);
+
+  fill(255);
+  textSize(16);
+  text("GENERATE NEW WORLD", 425, 578);
+}
+
+function newAdventure() {
+  currentLocationIndex = floor(random(5));
+
+  let selectedGrammar = {
+    "origin": grammarData.origin,
+    "setting": [grammarData.setting[currentLocationIndex]],
+    "character": grammarData.character,
+    "discovery": grammarData.discovery,
+    "problem": grammarData.problem,
+    "ability": grammarData.ability,
+    "solution": grammarData.solution
+  };
+
+  let grammar = tracery.createGrammar(selectedGrammar);
+  storyText = grammar.flatten("#origin#");
+}
+
+function mousePressed() {
+  if (mouseX > 315 && mouseX < 535 && mouseY > 555 && mouseY < 590) {
+    newAdventure();
+  }
+}
+
+function drawBackground() {
+  if (currentLocationIndex === 0) {
+    drawIslands();
+  } else if (currentLocationIndex === 1) {
+    drawKingdom();
+  } else if (currentLocationIndex === 2) {
+    drawSpires();
+  } else if (currentLocationIndex === 3) {
+    drawDesert();
+  } else {
+    drawForest();
+  }
+}
+
+function drawIslands() {
+  background(90, 160, 220);
+
+  noStroke();
+  fill(255, 240, 180);
+  circle(713, 125, 83);
+
+  fill(65, 110, 155);
+  ellipse(180, 230, 225, 78);
+  ellipse(510, 180, 165, 61);
+  ellipse(680, 280, 215, 73);
+
+  fill(70, 140, 100);
+  triangle(90, 225, 180, 95, 270, 225);
+  triangle(425, 175, 510, 65, 595, 175);
+  triangle(590, 275, 680, 155, 770, 275);
+
+  fill(90, 65, 50);
+  triangle(120, 220, 180, 330, 240, 220);
+  triangle(455, 170, 510, 270, 565, 170);
+  triangle(620, 270, 680, 370, 740, 270);
+}
+
+function drawKingdom() {
+  background(130, 195, 235);
+
+  noStroke();
+  fill(255, 220, 100);
+  circle(710, 108, 86);
+
+  fill(85, 165, 100);
+  ellipse(145, 330, 415, 195);
+  ellipse(655, 320, 480, 230);
+
+  fill(75, 135, 190);
+  rect(0, 344, 850, 96);
+
+  fill(255, 210, 220);
+  rect(328, 202, 194, 158);
+  triangle(328, 202, 425, 119, 522, 202);
+
+  fill(190, 105, 135);
+  rect(352, 146, 37, 64);
+  rect(461, 140, 34, 70);
+
+  fill(255, 235, 240);
+  rect(407, 268, 39, 92);
+
+  stroke(55, 115, 70);
+  strokeWeight(4);
+  line(238, 316, 246, 276);
+
+  noStroke();
+  fill(65, 145, 85);
+  ellipse(233, 301, 15, 7);
+  ellipse(251, 293, 17, 8);
+
+  fill(255, 170, 195);
+  ellipse(239, 264, 15, 19);
+  ellipse(252, 269, 17, 14);
+  ellipse(246, 280, 15, 17);
+  ellipse(230, 276, 17, 13);
+  ellipse(227, 264, 12, 15);
+
+  fill(255, 220, 100);
+  circle(240, 273, 11);
+}
+
+function drawSpires() {
+  background(55, 55, 85);
+
+  noStroke();
+  fill(190, 155, 190);
+  circle(695, 112, 88);
+
+  fill(45, 40, 60);
+  rect(0, 350, 850, 100);
+
+  fill(95, 75, 95);
+  triangle(45, 390, 168, 70, 285, 390);
+  triangle(248, 390, 393, 112, 535, 390);
+  triangle(520, 390, 650, 42, 795, 390);
+
+  fill(55, 45, 75);
+  triangle(143, 135, 168, 70, 192, 135);
+  triangle(370, 163, 393, 112, 418, 163);
+  triangle(625, 98, 650, 42, 676, 98);
+}
+
+function drawDesert() {
+  background(240, 180, 115);
+
+  noStroke();
+  fill(255, 225, 130);
+  circle(684, 116, 96);
+
+  fill(210, 145, 85);
+  ellipse(145, 350, 510, 175);
+  ellipse(660, 347, 545, 205);
+
+  fill(190, 115, 75);
+  ellipse(402, 392, 670, 155);
+
+  fill(130, 85, 65);
+  rect(338, 221, 47, 149);
+  rect(467, 218, 43, 152);
+  rect(325, 198, 195, 32);
+
+  fill(240, 180, 115);
+  rect(386, 261, 77, 109);
+}
+
+function drawForest() {
+  background(65, 115, 125);
+
+  noStroke();
+
+  fill(35, 85, 65);
+  rect(0, 300, 850, 150);
+
+  rect(45, 190, 33, 188);
+  rect(175, 180, 39, 200);
+  rect(296, 195, 32, 183);
+  rect(431, 175, 36, 205);
+  rect(566, 188, 34, 190);
+  rect(715, 180, 38, 195);
+
+  fill(30, 100, 75);
+  circle(61, 166, 108);
+  circle(39, 211, 82);
+  circle(91, 204, 94);
+
+  circle(193, 155, 116);
+  circle(164, 205, 91);
+  circle(224, 210, 88);
+
+  circle(312, 170, 103);
+  circle(286, 212, 84);
+  circle(339, 204, 91);
+
+  circle(450, 151, 112);
+  circle(419, 207, 88);
+  circle(480, 203, 94);
+
+  circle(583, 163, 105);
+  circle(552, 207, 87);
+  circle(611, 213, 93);
+
+  circle(735, 155, 114);
+  circle(706, 207, 90);
+  circle(767, 211, 85);
+
+  fill(90, 205, 220, 180);
+  rect(0, 342, 850, 43);
+}
