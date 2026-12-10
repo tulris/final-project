@@ -1,0 +1,10 @@
+
+{
+"origin":["In #setting#, a #character# discovers #discovery#. Soon, #problem# threatens the land. With the power of #ability#, the #character# must #solution# to save the world."],
+"setting":["the Shattered Isles of Valyria, a mystical archipelago of floating islands","the Wysteria Kingdom, a lush realm of rolling hills and sparkling lakes","the Cursed Spires of Zorvath, a land of twisted rock formations","the Azure Wastes, a vast desert hiding secrets of the ancient world","the Dreaming Forests of Elyria, an enchanted realm of whispering trees and waterfalls"],
+"character":["shadow weaver","baker","river runner","star gazer","wind dancer"],
+"discovery":["the Lost City of Eldarath, an ancient abandoned city","the Celestial Atlas, a mysterious glowing map","the Oracle's Prophecy, a message foretelling a great disaster","the Wysterian Chronicle, a book of ancient secrets","the Cursed Spire's Secret, a hidden chamber containing a powerful artifact"],
+"problem":["the Shadow King returning","a mysterious plague spreading","an ancient entity awakening","dark magic corrupting the forests","the Cursed Spires collapsing"],
+"ability":["shadow walking","elemental control","communicating with nature","seeing hidden magic","healing magic"],
+"solution":["seek guidance from an oracle","find a lost artifact","restore harmony to the forests","decipher the ancient Wysterian Chronicle","purify the Shadow King's dark magic"]
+}
