@@ -1,8 +1,8 @@
 # Final Project Reflection
 
-**Name:** <ins> Tuleen Jamal </ins>
-**Project title:** <ins> Fantasy World Generator </ins>
-**GitHub repo URL:** <ins> . </ins>
+**Name:** <ins> Tuleen Jamal </ins>  
+**Project title:** <ins> Fantasy World Generator </ins>  
+**GitHub repo URL:** <ins> . </ins>  
 **Skills combined:** <ins> Ollama </ins> + <ins> Tracery </ins> + <ins> p5.js </ins>
 
 ---
