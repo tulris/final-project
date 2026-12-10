@@ -21,3 +21,5 @@ I made an interactive Fantasy World Generator that creates different fantasy wor
 ## How to Experience It
 
 1. Open the project on p5.js.
+2. Press play to run the project.
+3. Press the "Generate New World" button to generate a different storyline with its respective setting illustration.
